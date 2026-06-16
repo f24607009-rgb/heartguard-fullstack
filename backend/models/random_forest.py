@@ -43,7 +43,8 @@ class HeartDiseaseRandomForest:
 
     def train(self, csv_path: str = "heart.csv") -> dict:
         df = pd.read_csv(csv_path)
-        X, y = df[FEATURE_NAMES].values, df["target"].values
+        X = df[FEATURE_NAMES].values
+        y = (df["target"].values == 0).astype(int)
 
         X_train, X_test, y_train, y_test = train_test_split(
             X, y, test_size=0.2, random_state=42, stratify=y

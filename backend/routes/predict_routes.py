@@ -15,13 +15,23 @@ FEATURE_NAMES = [
 def predict():
     data = request.get_json() or {}
 
-    # Validate all 13 features are present
     missing = [f for f in FEATURE_NAMES if f not in data]
     if missing:
         return jsonify({"error": f"Missing fields: {', '.join(missing)}"}), 400
 
     try:
         features_list = [float(data[f]) for f in FEATURE_NAMES]
+
+        # Fix CP encoding: frontend 0=Asymptomatic but dataset 0=Typical Angina
+        cp_index = FEATURE_NAMES.index("cp")
+        cp_map = {0.0: 3.0, 1.0: 2.0, 2.0: 1.0, 3.0: 0.0}
+        features_list[cp_index] = cp_map.get(features_list[cp_index], features_list[cp_index])
+
+        # Fix Slope encoding: frontend 0=Upsloping but dataset 0=Downsloping
+        slope_index = FEATURE_NAMES.index("slope")
+        slope_map = {0.0: 2.0, 1.0: 1.0, 2.0: 0.0}
+        features_list[slope_index] = slope_map.get(features_list[slope_index], features_list[slope_index])
+
     except (ValueError, TypeError):
         return jsonify({"error": "All feature values must be numeric."}), 400
 

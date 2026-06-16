@@ -11,11 +11,11 @@ const FIELDS = [
 
 const SELECTS = [
   { key: "sex",     label: "Sex",                       options: [{ v: 0, l: "Female" }, { v: 1, l: "Male" }] },
-  { key: "cp",      label: "Chest Pain Type",           options: [{ v: 0, l: "Typical Angina" }, { v: 1, l: "Atypical Angina" }, { v: 2, l: "Non-anginal Pain" }, { v: 3, l: "Asymptomatic" }] },
+  { key: "cp",      label: "Chest Pain Type",           options: [{ v: 0, l: "Asymptomatic" }, { v: 1, l: "Non-anginal Pain" }, { v: 2, l: "Atypical Angina" }, { v: 3, l: "Typical Angina" }] },
   { key: "fbs",     label: "Fasting Blood Sugar >120",  options: [{ v: 0, l: "No" }, { v: 1, l: "Yes" }] },
   { key: "restecg", label: "Resting ECG",               options: [{ v: 0, l: "Normal" }, { v: 1, l: "ST-T Abnormality" }, { v: 2, l: "LV Hypertrophy" }] },
   { key: "exang",   label: "Exercise Angina",           options: [{ v: 0, l: "No" }, { v: 1, l: "Yes" }] },
-  { key: "slope",   label: "Peak ST Slope",             options: [{ v: 0, l: "Upsloping" }, { v: 1, l: "Flat" }, { v: 2, l: "Downsloping" }] },
+  { key: "slope",   label: "Peak ST Slope",             options: [{ v: 0, l: "Downsloping" }, { v: 1, l: "Flat" }, { v: 2, l: "Upsloping" }] },
   { key: "ca",      label: "Major Vessels (0–4)",       options: [0,1,2,3,4].map(v => ({ v, l: String(v) })) },
   { key: "thal",    label: "Thalassemia",               options: [{ v: 0, l: "Normal" }, { v: 1, l: "Fixed Defect" }, { v: 2, l: "Reversible Defect" }] },
 ];
